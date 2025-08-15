@@ -1,13 +1,17 @@
+import 'package:beit_sakin/features/splash/logic/cubit/onboarding_cubit.dart';
+import 'package:beit_sakin/features/auth/logic/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/constants/app_routes.dart';
-import 'presentation/routes/app_router.dart';
-import 'presentation/blocs/auth/auth_bloc.dart';
+import 'core/routes/app_router.dart';
 
 void main() {
   runApp(
     MultiBlocProvider(
-      providers: [BlocProvider<AuthBloc>(create: (_) => AuthBloc())],
+      providers: [
+        BlocProvider(create: (_) => OnboardingCubit()),
+        BlocProvider(create: (_) => AuthCubit()),
+      ],
       child: const MyApp(),
     ),
   );
